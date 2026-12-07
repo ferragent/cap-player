@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cap logo gradient: gold -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="linear" android:angle="315"
+        android:startColor="#FFE27A" android:centerColor="#F5B301" android:endColor="#9A4A00" />
+</shape>
