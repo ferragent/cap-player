@@ -16,6 +16,7 @@ import '../services/media_library.dart';
 import 'actions.dart';
 import 'appearance_screen.dart';
 import 'controls.dart';
+import 'support.dart';
 import 'wifi_screen.dart';
 
 class PlayerScreen extends StatelessWidget {
@@ -88,6 +89,9 @@ class _HomeViewState extends State<HomeView> {
   void initState() {
     super.initState();
     lib.ensureLoaded();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) maybeAskForFeedback(context);
+    });
     // Back from Android's app settings: check the permission again.
     _life = AppLifecycleListener(
       onResume: () {
@@ -245,6 +249,10 @@ class _HomeViewState extends State<HomeView> {
                   runAction(context, CapAction.settings, null);
                 case 'help':
                   runAction(context, CapAction.help, null);
+                case 'feedback':
+                  showFeedbackSheet(context);
+                case 'support':
+                  showSupportSheet(context);
                 default:
                   Cap.settings.librarySort = v;
                   setState(() {});
@@ -275,6 +283,21 @@ class _HomeViewState extends State<HomeView> {
                 child: ListTile(
                   leading: Icon(Icons.settings),
                   title: Text('Preferences'),
+                ),
+              ),
+              const PopupMenuDivider(),
+              const PopupMenuItem(
+                value: 'feedback',
+                child: ListTile(
+                  leading: Icon(Icons.rate_review_outlined),
+                  title: Text('Send feedback'),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'support',
+                child: ListTile(
+                  leading: Icon(Icons.favorite_outline),
+                  title: Text('Support Cap'),
                 ),
               ),
               if (desktop)

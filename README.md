@@ -19,6 +19,19 @@ Get the latest version from the [**Releases page**](../../releases/latest).
 
 Not sure which Android file? Use **arm64**. If it says "App not installed", try **armv7**.
 
+### Downloaded or cloned Cap? Tell us what you think 💬
+
+- **[Give feedback](../../issues/new?template=feedback.yml)**: about a minute.
+- **[Report a problem](../../issues/new?template=bug.yml)**, or **[ask a question in Discussions](../../discussions)**.
+
+## Support the developer
+
+Cap is **free**, with no ads and no tracking, and it will stay that way. If it's useful to you, you can:
+
+- **Pay what you want**: a Buy Me a Coffee link is coming soon.
+- **Keep using it free**: a ⭐ star on this repository helps others find Cap.
+- **Help out**: test new versions, translate, or send a pull request.
+
 ## Features
 
 | Area | What CAP does |

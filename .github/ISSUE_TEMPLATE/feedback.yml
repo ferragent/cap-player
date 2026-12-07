@@ -1,0 +1,46 @@
+name: Feedback
+description: Tell us how Cap works for you. It takes about a minute.
+title: "Feedback: "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for trying Cap! Every answer is read.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where do you use Cap?
+      multiple: true
+      options: [Windows, Android phone, Android tablet, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: How do you like Cap so far?
+      options: ["⭐⭐⭐⭐⭐ Love it", "⭐⭐⭐⭐ Good", "⭐⭐⭐ OK", "⭐⭐ Needs work", "⭐ Not useful"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What do you use it for?
+      options:
+        - label: Watching films and videos
+        - label: Two headphones on one film (couple mode)
+        - label: Join over Wi-Fi with a second phone
+        - label: Online subtitles / translation
+        - label: Music
+  - type: textarea
+    id: better
+    attributes:
+      label: What should we improve or add?
+  - type: dropdown
+    id: support
+    attributes:
+      label: Would you support Cap's development?
+      options:
+        - I'll keep using it free
+        - I'd pay a small amount once
+        - I'd donate whenever I can
+        - I'd help in other ways (testing, sharing, code)
