@@ -29,7 +29,7 @@ Not sure which Android file? Use **arm64**. If it says "App not installed", try 
 | **Themes** | Telegram-style appearance: 8 colour themes plus a custom colour, Dark / Black (AMOLED) / Midnight backgrounds, and an app icon in any theme (Android launcher icon; Windows window and taskbar icon). |
 | VLC-style options menu | **Left click** (configurable) or **right click** opens the full menu: Playback, Audio, Video, Subtitle, Media, Tools. On touch screens, use long-press. |
 | VLC keyboard shortcuts | Space, F, arrows, `[` `]`, B/V, G/H, J/K, E, L, Ctrl+L playlist, Ctrl+I media info, Ctrl+T jump to time, Ctrl+F open folder, and more. Press **F1** for the full list. |
-| Online subtitles | One search across **OpenSubtitles, SubDL and Wyzie** (each has a free key). It uses the file hash for exact matches, looks up IMDb IDs for free through Wikidata, and you pick languages with one tap. |
+| Online subtitles | **Works out of the box with no key**: a free OpenSubtitles catalogue is built in. Add free keys for **OpenSubtitles.com, SubDL and Wyzie** to search those too. It uses the file hash for exact matches, looks up IMDb IDs for free through Wikidata, and you pick languages with one tap. |
 | Translation (your choice of service) | **Y** shows a translated line on screen, Malayalam by default (46 languages available). Services: **MyMemory** (free, no key), **LibreTranslate** (free self-hosted), **Ollama** (free, offline), **Gemini / Groq / OpenRouter** (free tiers), **Sarvam AI** (Indian languages), **Claude**, **OpenAI**, or **any OpenAI-compatible API**. |
 | Videos with no subtitles | On desktop, ffmpeg plus speech-to-text (Groq Whisper on its free tier, a local Whisper server, OpenAI, or a custom service), then translation. |
 | VLC-like tools | Playlist, media information (codecs, bitrates, chapters), jump to time, open folder, drag & drop, chapters (PgUp/PgDn), always on top, snapshot, A-B repeat, sleep timer, loop. |
@@ -39,7 +39,7 @@ Not sure which Android file? Use **arm64**. If it says "App not installed", try 
 
 | Need | Free without signup | Free with a free key | Paid |
 |---|---|---|---|
-| Subtitles | | OpenSubtitles (5/day, 20 with account) · SubDL · Wyzie (1,000 req/day) | |
+| Subtitles | OpenSubtitles catalogue (built in, no key) | OpenSubtitles (5/day, 20 with account) · SubDL · Wyzie (1,000 req/day) | |
 | Translation | MyMemory (5k chars/day; 50k with e-mail) · Ollama (local) · LibreTranslate (self-hosted) | Gemini · Groq · OpenRouter `:free` · Sarvam credits | Claude · OpenAI |
 | Speech-to-text | Local Whisper server | Groq Whisper | OpenAI |
 

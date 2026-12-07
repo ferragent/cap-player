@@ -51,6 +51,7 @@ abstract class SubtitleProvider extends ServiceProvider {
 
 /// All subtitle sources, in display order.
 final subtitleProviders = <SubtitleProvider>[
+  FreeSubtitlesProvider(),
   OpenSubtitlesProvider(),
   SubDlProvider(),
   WyzieProvider(),
@@ -144,6 +145,88 @@ int _score(Map<String, dynamic> hit, int? year) {
   if (d.contains('album') || d.contains('song') || d.contains('article')) s -= 3;
   if (year != null && d.contains('$year')) s += 4;
   return s;
+}
+
+// ======================================================= Free (no key needed)
+/// OpenSubtitles' public catalogue through the free Stremio add-on: no key,
+/// no account and no daily download limit. It finds the film's IMDb id via
+/// Wikidata, so it works straight after installing Cap.
+class FreeSubtitlesProvider extends SubtitleProvider {
+  @override
+  String get id => 'osfree';
+  @override
+  String get name => 'OpenSubtitles (free, no key)';
+  @override
+  String get freeTier => 'Free · no key or account · works out of the box';
+
+  static const _base = 'https://opensubtitles-v3.strem.io';
+
+  /// Cap's language codes → the 3-letter codes this service uses.
+  static const _to3 = {
+    'ml': 'mal', 'en': 'eng', 'ta': 'tam', 'hi': 'hin', 'te': 'tel', 'kn': 'kan', 'bn': 'ben',
+    'mr': 'mar', 'gu': 'guj', 'pa': 'pan', 'or': 'ori', 'ur': 'urd', 'si': 'sin', 'ne': 'nep',
+    'ar': 'ara', 'fa': 'fas', 'he': 'heb', 'tr': 'tur', 'es': 'spa', 'fr': 'fra', 'de': 'deu',
+    'it': 'ita', 'pt': 'por', 'pt-BR': 'pob', 'nl': 'nld', 'pl': 'pol', 'ru': 'rus', 'uk': 'ukr',
+    'el': 'ell', 'ro': 'ron', 'hu': 'hun', 'cs': 'ces', 'sv': 'swe', 'da': 'dan', 'no': 'nor',
+    'fi': 'fin', 'zh': 'zho', 'zh-TW': 'zht', 'ja': 'jpn', 'ko': 'kor', 'th': 'tha', 'vi': 'vie',
+    'id': 'ind', 'ms': 'msa', 'tl': 'tgl', 'sw': 'swa',
+  };
+
+  /// Older spellings of the same languages that also appear in results.
+  static const _aliases = {
+    'ger': 'de', 'fre': 'fr', 'gre': 'el', 'chi': 'zh', 'per': 'fa', 'dut': 'nl', 'rum': 'ro',
+    'cze': 'cs', 'may': 'ms', 'zhe': 'zh', 'nob': 'no', 'nno': 'no', 'fil': 'tl', 'spn': 'es',
+  };
+
+  static String? _from3(String c) {
+    for (final e in _to3.entries) {
+      if (e.value == c) return e.key;
+    }
+    return _aliases[c];
+  }
+
+  @override
+  Set<String> get languageCodes => _to3.keys.toSet();
+
+  @override
+  Future<List<SubtitleResult>> search(SubtitleQuery q, CapSettings s) async {
+    q.imdbId ??= await lookupImdbId(q.title, year: q.year);
+    if (q.imdbId == null) {
+      throw ProviderException('Free subtitles: could not find "${q.title}". '
+          'Type the exact film name with its year, e.g. "Drishyam 2013".');
+    }
+    final wanted = q.languages.where(supports).toSet();
+    if (wanted.isEmpty) return [];
+    final path = q.season != null
+        ? '/subtitles/series/${q.imdbId}:${q.season}:${q.episode ?? 1}.json'
+        : '/subtitles/movie/${q.imdbId}.json';
+    final r = await http.get(Uri.parse('$_base$path'), headers: {'User-Agent': _ua})
+        .timeout(const Duration(seconds: 25));
+    if (r.statusCode != 200) throw ProviderException('Free subtitles: HTTP ${r.statusCode}');
+    final list = ((jsonDecode(r.body) as Map)['subtitles'] as List? ?? []).cast<Map<String, dynamic>>();
+    final out = <SubtitleResult>[];
+    final seen = <String>{};
+    for (final x in list) {
+      final lang = _from3((x['lang'] ?? '').toString());
+      final url = x['url'] as String?;
+      if (lang == null || url == null || !wanted.contains(lang) || !seen.add(url)) continue;
+      final file = (x['subtitleFileName'] ?? '').toString();
+      final release = (x['movieReleaseName'] ?? '').toString();
+      out.add(SubtitleResult(
+        provider: this,
+        language: lang,
+        release: file.isNotEmpty ? file : release,
+        hearingImpaired: RegExp(r'(\bsdh\b|[._ -]hi[._ -]|\bcc\b)', caseSensitive: false).hasMatch(file),
+        fetch: () async {
+          final res = await http.get(safeServiceUri(url), headers: {'User-Agent': _ua})
+              .timeout(const Duration(seconds: 40));
+          if (res.statusCode != 200) throw ProviderException('Free subtitles: download failed (${res.statusCode})');
+          return _saveSubtitle(res.bodyBytes, '${lang}_${file.isNotEmpty ? file : '${x['id']}.srt'}');
+        },
+      ));
+    }
+    return out;
+  }
 }
 
 // ============================================================ OpenSubtitles
