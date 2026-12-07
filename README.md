@@ -112,3 +112,7 @@ Cap shows exactly one subtitle. Choosing a track (or Off) ends live translation.
 - User-entered service addresses must be https://. Plain http:// is allowed only for this computer or the home network.
 - Downloads are size-limited and file names are sanitised.
 - There is no analytics or tracking, and no developer servers. See [PRIVACY.md](PRIVACY.md); publishing steps are in [RELEASE.md](RELEASE.md).
+
+## License
+
+Cap is released under the [MIT License](LICENSE). Copyright © 2026 Flemin Paulson.
